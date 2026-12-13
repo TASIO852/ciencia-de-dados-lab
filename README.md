@@ -1,35 +1,61 @@
-# **Oque e MLops e Machine learning**
+# Laboratório de ciência de dados
 
 <!-- ficha-fase0:inicio -->
 ## Ficha do projeto
 
 | | |
 | --- | --- |
-| **O que é** | Notebooks e scripts de classificação e regressão (Iris, Wine, German Credit) e conceitos de MLOps. |
-| **Tipo** | Estudo |
-| **Tecnologias** | Python, scikit-learn, pandas, sweetviz, Jupyter |
-| **Período** | 06/2022 a 03/2023 |
-| **Como rodar** | `pip install -r requirements.txt`, abra os notebooks de `notebooks/` no Jupyter ou rode os scripts de `src/` a partir da raiz. |
-| **Decisão (revisão 2026)** | Arquivar. Os conceitos de MLOps entram na fase 6. |
+| **O que é** | Laboratório de ciência de dados com nove projetos de análise e machine learning em datasets públicos, fundamentos de ML e um guia de estudos, organizados como trilha da análise exploratória ao problema de negócio. |
+| **Tipo** | Acervo de estudos e projetos |
+| **Tecnologias** | Python, pandas, NumPy, scikit-learn, XGBoost, seaborn, matplotlib, Plotly, NLTK, Jupyter |
+| **Como rodar** | Cada projeto tem o próprio `requirements.txt`: `pip install -r projetos/<projeto>/requirements.txt` e `jupyter lab projetos/<projeto>/notebooks/`. |
+| **Segurança** | Só datasets públicos. Arquivos de curso em PDF ficam fora do git. |
+| **Créditos** | Datasets do Kaggle, da UCI e da Analytics Vidhya. Notebooks de `guia-data-science/Python/DataScienceAcademy/` são do curso da Data Science Academy. |
+| **Decisão (revisão 2026)** | Unificado em dez/2026 a partir de 11 repositórios de estudo que usavam as mesmas ferramentas e o mesmo fluxo de trabalho. |
 <!-- ficha-fase0:fim -->
 
-<!-- estrutura:inicio -->
+Os projetos eram repositórios separados, mas seguiam o mesmo caminho: carregar um dataset público, explorar, limpar, modelar e tirar conclusões. Juntos, viram uma trilha que mostra a evolução de cada etapa.
+
+## Trilha
+
+| Etapa | Projeto | O que pratica |
+| --- | --- | --- |
+| 0. Fundamentos | [`fundamentos-ml`](fundamentos-ml) | Conceitos, classificação (Iris, Wine, German Credit) e regressão, em notebooks e scripts |
+| EDA | [`fifa-jogadores`](projetos/fifa-jogadores) | Atributos, nacionalidade e potencial dos jogadores do FIFA 19 com pandas e tabelas dinâmicas |
+| EDA | [`apps-lojas-avaliacoes`](projetos/apps-lojas-avaliacoes) | Avaliações, preços e categorias de apps da App Store e da Google Play |
+| EDA | [`salarios-programadores`](projetos/salarios-programadores) | Salários de programadores na pesquisa do Código Fonte TV |
+| Limpeza de dados | [`filmes-generos-fuzzy`](projetos/filmes-generos-fuzzy) | Padronização de gêneros de filmes com correspondência aproximada (fuzzywuzzy) |
+| Classificação | [`titanic-sobreviventes`](projetos/titanic-sobreviventes) | Quem sobreviveu ao Titanic: EDA, features e seis modelos comparados |
+| Classificação | [`censo-renda-adult`](projetos/censo-renda-adult) | Renda acima de 50 mil dólares no censo dos EUA (UCI Adult), com modelo salvo |
+| Regressão | [`previsao-vendas-midia`](projetos/previsao-vendas-midia) | Vendas a partir do investimento em TV, rádio e jornal |
+| Regressão | [`black-friday-compras`](projetos/black-friday-compras) | Valor de compra na Black Friday com XGBoost (desafio da Analytics Vidhya) |
+| Problema de negócio | [`churn-telecom`](projetos/churn-telecom) | Churn de clientes de telecom, com conclusões e ações para o negócio |
+| Guia | [`guia-data-science`](guia-data-science) | Fases de um projeto de dados, cargos, SQL, visualização e os notebooks do curso da Data Science Academy |
+
+## Padrão de cada projeto
+
+Todo projeto segue a mesma estrutura, então dá para ir de um para outro sem reaprender o layout:
+
+```text
+projetos/<projeto>/
+├── data/raw/         # dados originais, nunca editados
+├── data/processed/   # saídas geradas pelos notebooks
+├── notebooks/        # a análise, na ordem de leitura
+├── models/           # modelos treinados (quando há)
+├── reports/figures/  # gráficos
+├── requirements.txt
+└── README.md         # contexto, dados, passos e situação
+```
+
 ## Estrutura
 
 ```text
-Machine-Learn/
-├── data/raw/                 # german_credit_data.csv, iris.csv e wine_dataset.csv
-├── notebooks/
-│   ├── conceitos.ipynb       # conceitos gerais, gera reports/figures/rf_features.png
-│   ├── classificacao/        # árvore de decisão, Iris e exemplo
-│   └── regressao/            # exemplo de regressão linear
-├── src/
-│   ├── classificacao/        # arvore_de_decisao.py e classificacao_model.py
-│   └── regressao/            # linear_model.py
-├── reports/figures/          # gráficos gerados
-├── doc/
-│   └── img/                  # diagramas usados nas anotações
-├── requirements.txt
+ciencia-de-dados-lab/
+├── fundamentos-ml/        # conceitos e exemplos de classificação e regressão
+├── projetos/              # os nove projetos da trilha
+├── guia-data-science/     # guia de estudos e notebooks de curso
+├── doc/                   # insumos para agentes e skills
+├── .claude/               # agentes e skills do laboratório
 └── README.md
 ```
 
@@ -37,152 +63,30 @@ Machine-Learn/
 
 ```bash
 python -m venv .venv
-.venv\Scripts\activate          # no Linux ou macOS: source .venv/bin/activate
-pip install -r requirements.txt
-jupyter lab notebooks/
+.venv\Scripts\activate            # no Linux ou macOS: source .venv/bin/activate
+pip install -r projetos/titanic-sobreviventes/requirements.txt
+jupyter lab projetos/titanic-sobreviventes/notebooks/
 ```
-<!-- estrutura:fim -->
 
----
+Os notebooks usam caminhos relativos à própria pasta (`../data/raw/...`), então funcionam de qualquer lugar do repositório.
 
-Usaremos o conceito ea pratica de MLops para todo o processo de machine learning
+## Origem
 
-O machine learning (ML) é uma subcategoria de inteligência artificial que se refere ao processo pelo qual os computadores desenvolvem o reconhecimento de padrões ou a capacidade de aprender continuamente ou fazer previsões com base em dados, e então, fazer ajustes sem serem especificamente programados para isso.
+| Pasta | Repositório de origem |
+| --- | --- |
+| `fundamentos-ml` | Machine-Learn |
+| `projetos/fifa-jogadores` | Fifa-jogadores |
+| `projetos/apps-lojas-avaliacoes` | Apps Analise |
+| `projetos/salarios-programadores` | Salario dos programadores |
+| `projetos/filmes-generos-fuzzy` | Analise dos filmes |
+| `projetos/titanic-sobreviventes` | Analise do Titanic |
+| `projetos/censo-renda-adult` | Dados do censo |
+| `projetos/previsao-vendas-midia` | Previsao-de-vendas |
+| `projetos/black-friday-compras` | Black-Friday |
+| `projetos/churn-telecom` | Analises da telecom |
+| `guia-data-science` | Data-Science (a cópia da galeria de dashboards ficou só no [galeria-dashboards](https://github.com/TASIO852/galeria-dashboards)) |
 
-[Kubeflow oque e ](https://hevodata.com/learn/kubeflow-vs-airflow/)
+## Próximos passos
 
-[documentaçao](https://www.kubeflow.org/docs/)
-
-# **Para que serve ?**
-
-Machine learning é um ramo da inteligência artificial (IA) e da ciência da computação que se concentra no uso de dados e algoritmos para imitar a maneira como os humanos aprendem, melhorando gradualmente sua precisão.
-
-# **Como funciona ?**
-
-O processo de machine learn se da pela construçao de modelos como :
-
-- Modelo de classificação
-  - Como o próprio nome ja sugere serve para classificação de valores e objetos
-- Modelo de regressão
-  - Serve para fazer a previsão de algum valor com uma base dados com dados históricos
-
-# **Qual e a Arquitetura ?**
-
-![MLops](../Images/MLops/Arquitetura.png)
-
-[Kubeflow Arquitetura Google](https://cloud.google.com/architecture/architecture-for-mlops-using-tfx-kubeflow-pipelines-and-cloud-build?hl=pt-br)
-
-[Itau model](https://cloud.google.com/blog/products/ai-machine-learning/itau-unibanco-how-we-built-a-cicd-pipeline-for-machine-learning-with-online-training-in-kubeflow)
-
-# **Como instalar ?**
-
-No seu ambiente de desenvolvimento Primeiro coloque o (.env) para a vitralização do seu ambiente logo apos coloque a biblioteca que melhor ira te atender para o seu modelo em questão e fazer a sua analise. Algumas bibliotecas interessantes sao :
-
-- `Numpy`
-- `Scipy`
-- `Scikit-learn`
-- `Theano`
-- `TensorFlow`
-- `Keras`
-- `PyTorch`
-- `Pandas`
-- `Matplotlib`
-- `MLLib`
-
-[10 melhores bibliotecas](https://www.youtube.com/watch?v=29tdx8_Q-uQ)
-
-[Como instalar e iniciar o Kubeflow em sua máquina local](https://towardsdatascience.com/kubeflow-how-to-install-and-launch-kubeflow-on-your-local-machine-e0d7b4f7508f)
-
-[Kubeflow Instalaçao](https://towardsdatascience.com/kubeflow-how-to-install-and-launch-kubeflow-on-your-local-machine-e0d7b4f7508f)
-
-[Kubeflow Instalaçao](https://www.kubeflow.org/docs/components/pipelines/installation/localcluster-deployment/)
-
-# **Como funciona dentro do container ?**
-
-Como pudemos ver, o kubeflow fornece um conjunto de ferramentas para desenvolver o ciclo de vida de um modelo de aprendizado de máquina, em um futuro blog-tutorial aprenderemos sobre cada um dos componentes do kubeflow, bem como a geração de pipelines!
-
-![Arquitetura](../Images/MLops/Kube%20docker.jpeg)
-
-[kubeflow docker e kubernetes](https://towardsdatascience.com/kubeflow-how-to-install-and-launch-kubeflow-on-your-local-machine-e0d7b4f7508f)
-
-[images do kubeflow](https://www.kubeflow.org/docs/components/notebooks/container-images/)
-
-[Arquitetura explicada](https://cloud.google.com/blog/products/ai-machine-learning/itau-unibanco-how-we-built-a-cicd-pipeline-for-machine-learning-with-online-training-in-kubeflow)
-
-# **Quais sao suas dependencias ?**
-
-[Build componentes](https://www.kubeflow.org/docs/components/pipelines/sdk/component-development/)
-
-[Kubeflow](https://www.kubeflow.org/)
-
-# **Componentes ?**
-
-## **MLops Componenetes**
-
-- `Ingestão de Dados (Data Ingestion):`
-  onde podemos coletar dados para serem usados no modelo
-
-- `Treinamento de Modelo (Model Training):`
-  que treina um modelo de aprendizado de máquina para resolver um problema de negócio
-
-- `Registro de Modelo (Model Registry):`
-  uma vez que o modelo foi treinado, temos que manter seu artefato que é o modelo de machine learning salvo em disco
-
-- `Avaliação de Modelo (Model Evaluation):`
-  para garantir que todas as métricas foram alcançadas neste modelo
-
-- `Deploy (Model Serving):`
-  responsável pela implantação de um modelo a ser utilizado
-
-- `Serviço de ML (ML Service):`
-  apenas uma ilustração do modelo colocado no aplicativo móvel, embutido no hardware, etc.
-
-## **Kubeflow**
-
-- `Painel central`
-  A interface de usuário central (UI) no Kubeflow
-
-- `Blocos de notas do Kubeflow`
-  Documentação para notebooks Kubeflow
-
-- `Kubeflow Pipelines`
-  Documentação para Kubeflow Pipelines.
-
-- `Katib`
-  Documentação para Kubeflow Katib
-
-- `Operadores de treinamento`
-  Treinamento de modelos de ML no Kubeflow por meio de operadores
-
-- `Múltiplos inquilinos`
-  Isolamento multiusuário e gerenciamento de acesso de identidade (IAM)
-
-[Componentes do MLops](https://www.zup.com.br/blog/mlops)
-
-# **Como usar ?**
-
-[Kubeflow](https://www.kubeflow.org/docs/components/notebooks/quickstart-guide/)
-
-[Kubeflow API](https://www.kubeflow.org/docs/components/pipelines/reference/api/kubeflow-pipeline-api-spec/)
-
-[Kubeflow API PIpeline](https://www.kubeflow.org/docs/components/pipelines/tutorials/api-pipelines/)
-
-[Kubeflow pesperquitiva](https://towardsdatascience.com/kubeflow-an-mlops-perspective-17d33ac57c08)
-
-# **Como dar deploy dar aplicação ?**
-
-Para o modelo chegar no tableau vamos fazer a criaçao de uma API seja para conectar diretamente ou armazenamento em um banco de dados
-
-[Kubeflow deploy github actions](https://www.youtube.com/watch?v=WrBNwibd-5A)
-
-[Video Explicativo de MLops](https://www.youtube.com/watch?v=Z42UL_4AQvI)
-
-[GitHub action](https://www.youtube.com/watch?v=3cLbh-k2qKk)
-
-[GitHub action Kubeflow](https://github.com/marketplace/actions/kubeflow-compile-deploy-and-run)
-
-[Deploy NGrok](https://www.youtube.com/watch?v=CeLJ7Q9Ld_M)
-
-[Automaçao do kubeflow](https://www.youtube.com/watch?v=WrBNwibd-5A)
-
-[Definiçoes do kubeflow X Airflow](https://hevodata.com/learn/kubeflow-vs-airflow/)
+- `churn-telecom` pode virar um *churn starter kit* reutilizável.
+- `salarios-programadores` pode ser refeito com dados oficiais (CAGED e RAIS) como observatório de salários.
