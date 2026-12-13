@@ -1,5 +1,20 @@
 # **Oque e MLops e Machine learning**
 
+<!-- ficha-fase0:inicio -->
+## Ficha do projeto
+
+| | |
+| --- | --- |
+| **O que é** | Notebooks e scripts de classificação e regressão (Iris, Wine, German Credit) e conceitos de MLOps. |
+| **Tipo** | Estudo |
+| **Tecnologias** | Python, scikit-learn, pandas, sweetviz, Jupyter |
+| **Período** | 06/2022 a 03/2023 |
+| **Como rodar** | Abra os notebooks em `Classificacao/` e `Regression/`. |
+| **Decisão (revisão 2026)** | Arquivar. Os conceitos de MLOps entram na fase 6. |
+<!-- ficha-fase0:fim -->
+
+---
+
 Usaremos o conceito ea pratica de MLops para todo o processo de machine learning
 
 O machine learning (ML) é uma subcategoria de inteligência artificial que se refere ao processo pelo qual os computadores desenvolvem o reconhecimento de padrões ou a capacidade de aprender continuamente ou fazer previsões com base em dados, e então, fazer ajustes sem serem especificamente programados para isso.
