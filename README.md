@@ -9,9 +9,39 @@
 | **Tipo** | Estudo |
 | **Tecnologias** | Python, scikit-learn, pandas, sweetviz, Jupyter |
 | **Período** | 06/2022 a 03/2023 |
-| **Como rodar** | Abra os notebooks em `Classificacao/` e `Regression/`. |
+| **Como rodar** | `pip install -r requirements.txt`, abra os notebooks de `notebooks/` no Jupyter ou rode os scripts de `src/` a partir da raiz. |
 | **Decisão (revisão 2026)** | Arquivar. Os conceitos de MLOps entram na fase 6. |
 <!-- ficha-fase0:fim -->
+
+<!-- estrutura:inicio -->
+## Estrutura
+
+```text
+Machine-Learn/
+├── data/raw/                 # german_credit_data.csv, iris.csv e wine_dataset.csv
+├── notebooks/
+│   ├── conceitos.ipynb       # conceitos gerais, gera reports/figures/rf_features.png
+│   ├── classificacao/        # árvore de decisão, Iris e exemplo
+│   └── regressao/            # exemplo de regressão linear
+├── src/
+│   ├── classificacao/        # arvore_de_decisao.py e classificacao_model.py
+│   └── regressao/            # linear_model.py
+├── reports/figures/          # gráficos gerados
+├── doc/
+│   └── img/                  # diagramas usados nas anotações
+├── requirements.txt
+└── README.md
+```
+
+## Como rodar
+
+```bash
+python -m venv .venv
+.venv\Scripts\activate          # no Linux ou macOS: source .venv/bin/activate
+pip install -r requirements.txt
+jupyter lab notebooks/
+```
+<!-- estrutura:fim -->
 
 ---
 

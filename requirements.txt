@@ -1,0 +1,10 @@
+pandas
+numpy
+scipy
+matplotlib
+seaborn
+scikit-learn
+category_encoders
+graphviz
+sweetviz
+jupyterlab

@@ -3,7 +3,7 @@ from sklearn.model_selection import train_test_split
 import pandas as pd
 
 arquivo = pd.read_csv(
-    'C:/Users/tarsi/OneDrive/Documentos/Data Science/Machine-Learn/Data/wine_dataset.csv')
+    'data/raw/wine_dataset.csv')
 
 arquivo.head()
 
