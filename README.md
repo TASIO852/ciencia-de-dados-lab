@@ -84,7 +84,7 @@ Os notebooks usam caminhos relativos à própria pasta (`../data/raw/...`), ent�
 | `projetos/previsao-vendas-midia` | Previsao-de-vendas |
 | `projetos/black-friday-compras` | Black-Friday |
 | `projetos/churn-telecom` | Analises da telecom |
-| `guia-data-science` | Data-Science (a cópia da galeria de dashboards ficou só no [galeria-dashboards](https://github.com/TASIO852/galeria-dashboards)) |
+| `guia-data-science` | Data-Science (a cópia da galeria de dashboards ficou só no galeria-dashboards) |
 
 ## Próximos passos
 
